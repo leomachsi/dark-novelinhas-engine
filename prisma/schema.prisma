@@ -1,0 +1,148 @@
+// Prisma schema — dark-novelinhas-engine
+// Banco: PostgreSQL 16. Rode `npm run prisma:migrate` após ajustar o .env.
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum IdeaStatus {
+  queued
+  scripting
+  rendering
+  ready
+  published
+  failed
+}
+
+enum EpisodeStatus {
+  draft
+  rendering
+  ready
+  published
+  failed
+}
+
+enum PublishStatus {
+  pending
+  published
+  failed
+}
+
+enum Platform {
+  youtube
+  instagram
+  facebook
+  tiktok
+  bilibili
+}
+
+model Idea {
+  id        String     @id @default(cuid())
+  theme     String
+  genre     String?
+  tone      String?
+  seriesId  String?
+  series    Series?    @relation(fields: [seriesId], references: [id])
+  status    IdeaStatus @default(queued)
+  episodes  Episode[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Series {
+  id         String      @id @default(cuid())
+  title      String
+  genre      String
+  tone       String
+  synopsis   String
+  characters Character[]
+  ideas      Idea[]
+  episodes   Episode[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model Character {
+  id           String   @id @default(cuid())
+  name         String
+  description  String
+  traits       String[]
+  visualPrompt String
+  seriesId     String
+  series       Series   @relation(fields: [seriesId], references: [id])
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Episode {
+  id           String        @id @default(cuid())
+  seriesId     String
+  series       Series        @relation(fields: [seriesId], references: [id])
+  ideaId       String?
+  idea         Idea?         @relation(fields: [ideaId], references: [id])
+  number       Int
+  title        String
+  script       String
+  hook         String
+  cliffhanger  String
+  durationSec  Int
+  status       EpisodeStatus @default(draft)
+  videoPath    String?
+  publishes    Publish[]
+  apiCosts     ApiCost[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@unique([seriesId, number])
+}
+
+model Publish {
+  id          String        @id @default(cuid())
+  episodeId   String
+  episode     Episode       @relation(fields: [episodeId], references: [id])
+  platform    Platform
+  accountItem String
+  status      PublishStatus @default(pending)
+  externalId  String?
+  externalUrl String?
+  metrics     Metric[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([episodeId, platform, accountItem])
+}
+
+model Metric {
+  id           String   @id @default(cuid())
+  publishId    String
+  publish      Publish  @relation(fields: [publishId], references: [id])
+  views        Int      @default(0)
+  likes        Int      @default(0)
+  comments     Int      @default(0)
+  retentionPct Float?
+  linkClicks   Int      @default(0)
+  collectedAt  DateTime @default(now())
+}
+
+model ApiCost {
+  id             String   @id @default(cuid())
+  provider       String
+  service        String
+  amountBrlCents Int
+  episodeId      String?
+  episode        Episode? @relation(fields: [episodeId], references: [id])
+  createdAt      DateTime @default(now())
+}
+
+model Revenue {
+  id             String   @id @default(cuid())
+  source         String
+  amountBrlCents Int
+  utmCampaign    String?
+  createdAt      DateTime @default(now())
+}

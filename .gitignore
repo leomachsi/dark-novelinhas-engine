@@ -1,0 +1,21 @@
+# Dependências e build
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+
+# Segredos — NUNCA commitar
+.env
+.env.*
+!.env.example
+
+# Dados locais
+data/
+*.mp4
+*.mp3
+*.wav
+*.srt
+
+# Sistema
+.DS_Store
+*.log
