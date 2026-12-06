@@ -1,0 +1,48 @@
+{
+  "compilerOptions": {
+    "declaration": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": [
+      "ES2022"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "outDir": "dist",
+    "paths": {
+      "@dark-novelinhas/adapters": [
+        "packages/adapters/src/index.ts"
+      ],
+      "@dark-novelinhas/core": [
+        "packages/core/src/index.ts"
+      ],
+      "@dark-novelinhas/media": [
+        "packages/media/src/index.ts"
+      ],
+      "@dark-novelinhas/metrics": [
+        "packages/metrics/src/index.ts"
+      ],
+      "@dark-novelinhas/secrets": [
+        "packages/secrets/src/index.ts"
+      ],
+      "@dark-novelinhas/seo": [
+        "packages/seo/src/index.ts"
+      ]
+    },
+    "resolveJsonModule": true,
+    "rootDir": ".",
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "strict": true,
+    "target": "ES2022"
+  },
+  "exclude": [
+    "node_modules",
+    "dist"
+  ],
+  "include": [
+    "apps/**/src",
+    "packages/**/src",
+    "scripts"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Motor autônomo de criação, renderização e publicação de novelinhas curtas (9:16) para canais dark",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "prisma": "^5.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "dark-novelinhas-engine",
+  "packageManager": "npm@10.0.0",
+  "private": true,
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "check-env": "tsx scripts/check-env.ts",
+    "dev": "docker compose up --build",
+    "dev:api": "npm run dev --workspace=@dark-novelinhas/api",
+    "dev:worker": "npm run dev --workspace=@dark-novelinhas/worker",
+    "lint": "echo \"TODO: configurar eslint/prettier\"",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ]
+}
